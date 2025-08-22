@@ -16,9 +16,9 @@
  * Space Complexity: O(n + k) where k is the number of buckets
  */
 function bucketSort(arr, bucketCount = null) {
-    if (arr.length === 0) return [...arr];
-    
     const n = arr.length;
+    if (n === 0) return [...arr];
+    
     const numBuckets = bucketCount || n;
     
     // Create empty buckets
@@ -56,9 +56,9 @@ function bucketSort(arr, bucketCount = null) {
  * Space Complexity: O(n + k) where k is the number of buckets
  */
 function bucketSortInt(arr, minVal = null, maxVal = null, bucketCount = null) {
-    if (arr.length === 0) return [...arr];
-    
     const n = arr.length;
+    if (n === 0) return [...arr];
+    
     const numBuckets = bucketCount || n;
     const min = minVal !== null ? minVal : Math.min(...arr);
     const max = maxVal !== null ? maxVal : Math.max(...arr);
@@ -104,9 +104,9 @@ function bucketSortInt(arr, minVal = null, maxVal = null, bucketCount = null) {
  * Space Complexity: O(n + k) where k is the number of buckets
  */
 function bucketSortGeneric(arr, keyFunc = x => x, compareFunc = (a, b) => a - b, bucketCount = null) {
-    if (arr.length === 0) return [...arr];
-    
     const n = arr.length;
+    if (n === 0) return [...arr];
+    
     const numBuckets = bucketCount || n;
     
     // Find min and max keys
@@ -149,7 +149,8 @@ function bucketSortGeneric(arr, keyFunc = x => x, compareFunc = (a, b) => a - b,
  * @param {number[]} arr Array to sort in-place
  */
 function insertionSort(arr) {
-    for (let i = 1; i < arr.length; i++) {
+    const n = arr.length;
+    for (let i = 1; i < n; i++) {
         const key = arr[i];
         let j = i - 1;
         while (j >= 0 && arr[j] > key) {
@@ -168,9 +169,9 @@ function insertionSort(arr) {
  * @returns {number[]} New sorted array
  */
 function bucketSortWithInsertion(arr, bucketCount = null) {
-    if (arr.length === 0) return [...arr];
-    
     const n = arr.length;
+    if (n === 0) return [...arr];
+    
     const numBuckets = bucketCount || n;
     
     // Create empty buckets

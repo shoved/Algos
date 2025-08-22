@@ -92,8 +92,9 @@ public class BubbleSort {
      * @return Copy of the array
      */
     public static int[] copyArray(int[] arr) {
-        int[] copy = new int[arr.length];
-        System.arraycopy(arr, 0, copy, 0, arr.length);
+        int n = arr.length;
+        int[] copy = new int[n];
+        System.arraycopy(arr, 0, copy, 0, n);
         return copy;
     }
     
@@ -115,7 +116,8 @@ public class BubbleSort {
         System.out.println("Bubble Sort Examples:");
         System.out.println("=".repeat(50));
         
-        for (int i = 0; i < testArrays.length; i++) {
+        int numTests = testArrays.length;
+        for (int i = 0; i < numTests; i++) {
             int[] original = testArrays[i];
             int[] sorted = copyArray(original);
             

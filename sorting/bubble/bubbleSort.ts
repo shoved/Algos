@@ -149,6 +149,6 @@ function demonstrateBubbleSort(): void {
 }
 
 // Run demonstration if this file is executed directly
-if (require.main === module) {
+if (typeof require !== 'undefined' && require.main === module) {
     demonstrateBubbleSort();
 }

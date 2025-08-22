@@ -204,7 +204,8 @@ public class BucketSort {
      * @param arr Array to sort in-place
      */
     public static void insertionSort(double[] arr) {
-        for (int i = 1; i < arr.length; i++) {
+        int n = arr.length;
+        for (int i = 1; i < n; i++) {
             double key = arr[i];
             int j = i - 1;
             while (j >= 0 && arr[j] > key) {
@@ -285,9 +286,10 @@ public class BucketSort {
      */
     public static String formatArray(double[] arr, int precision) {
         StringBuilder sb = new StringBuilder("[");
-        for (int i = 0; i < arr.length; i++) {
+        int n = arr.length;
+        for (int i = 0; i < n; i++) {
             sb.append(String.format("%." + precision + "f", arr[i]));
-            if (i < arr.length - 1) {
+            if (i < n - 1) {
                 sb.append(", ");
             }
         }
@@ -353,7 +355,8 @@ public class BucketSort {
         System.out.println("Floating-Point Tests:");
         System.out.println("-".repeat(25));
         
-        for (int i = 0; i < floatTests.length; i++) {
+        int numFloatTests = floatTests.length;
+        for (int i = 0; i < numFloatTests; i++) {
             double[] original = copyArray(floatTests[i]);
             double[] sorted = bucketSort(floatTests[i]);
             
@@ -380,7 +383,8 @@ public class BucketSort {
         System.out.println("Integer Tests:");
         System.out.println("-".repeat(15));
         
-        for (int i = 0; i < intTests.length; i++) {
+        int numIntTests = intTests.length;
+        for (int i = 0; i < numIntTests; i++) {
             int[] original = copyArray(intTests[i]);
             int[] sorted = bucketSortInt(intTests[i]);
             
@@ -398,7 +402,8 @@ public class BucketSort {
             new Person("Diana", 28)
         };
         
-        System.out.println("Custom Object Tests:");\n        System.out.println("-".repeat(20));
+        System.out.println("Custom Object Tests:");
+        System.out.println("-".repeat(20));
         
         Person[] originalPeople = people.clone();
         Person[] sortedByAge = bucketSortGeneric(
@@ -410,16 +415,18 @@ public class BucketSort {
         
         System.out.println("Test: Sort people by age");
         System.out.print("Original: [");
-        for (int i = 0; i < originalPeople.length; i++) {
+        int numPeople = originalPeople.length;
+        for (int i = 0; i < numPeople; i++) {
             System.out.print(originalPeople[i]);
-            if (i < originalPeople.length - 1) System.out.print(", ");
+            if (i < numPeople - 1) System.out.print(", ");
         }
         System.out.println("]");
         
         System.out.print("Sorted:   [");
-        for (int i = 0; i < sortedByAge.length; i++) {
+        int numSorted = sortedByAge.length;
+        for (int i = 0; i < numSorted; i++) {
             System.out.print(sortedByAge[i]);
-            if (i < sortedByAge.length - 1) System.out.print(", ");
+            if (i < numSorted - 1) System.out.print(", ");
         }
         System.out.println("]");
     }

@@ -135,7 +135,8 @@ int main() {
     std::cout << "Floating-Point Tests:" << std::endl;
     std::cout << std::string(25, '-') << std::endl;
     
-    for (int i = 0; i < floatTests.size(); i++) {
+    int numFloatTests = floatTests.size();
+    for (int i = 0; i < numFloatTests; i++) {
         std::vector<double> original = floatTests[i];
         std::vector<double> sorted = floatTests[i];
         
@@ -162,7 +163,8 @@ int main() {
     std::cout << "Integer Tests:" << std::endl;
     std::cout << std::string(15, '-') << std::endl;
     
-    for (int i = 0; i < intTests.size(); i++) {
+    int numIntTests = intTests.size();
+    for (int i = 0; i < numIntTests; i++) {
         std::vector<int> original = intTests[i];
         std::vector<int> sorted = intTests[i];
         

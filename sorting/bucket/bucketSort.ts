@@ -160,7 +160,8 @@ export function bucketSortGeneric<T>(
  * @param arr Array to sort in-place
  */
 export function insertionSort(arr: number[]): void {
-    for (let i = 1; i < arr.length; i++) {
+    const n = arr.length;
+    for (let i = 1; i < n; i++) {
         const key = arr[i];
         let j = i - 1;
         while (j >= 0 && arr[j] > key) {
@@ -348,6 +349,6 @@ function demonstrateBucketSort(): void {
 }
 
 // Run demonstration if this file is executed directly
-if (require.main === module) {
+if (typeof require !== 'undefined' && require.main === module) {
     demonstrateBucketSort();
 }

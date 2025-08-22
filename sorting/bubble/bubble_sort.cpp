@@ -55,9 +55,10 @@ void bubbleSortBasic(std::vector<int>& arr) {
  */
 void printArray(const std::vector<int>& arr) {
     std::cout << "[";
-    for (int i = 0; i < arr.size(); i++) {
+    int n = arr.size();
+    for (int i = 0; i < n; i++) {
         std::cout << arr[i];
-        if (i < arr.size() - 1) {
+        if (i < n - 1) {
             std::cout << ", ";
         }
     }
@@ -82,7 +83,8 @@ int main() {
     std::cout << "Bubble Sort Examples:" << std::endl;
     std::cout << std::string(50, '=') << std::endl;
     
-    for (int i = 0; i < testArrays.size(); i++) {
+    int numTests = testArrays.size();
+    for (int i = 0; i < numTests; i++) {
         std::vector<int> original = testArrays[i];
         std::vector<int> sorted = testArrays[i];
         
